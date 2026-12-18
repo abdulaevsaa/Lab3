@@ -14,3 +14,6 @@ $(TARGET): $(OBJS)
 
 clean:
 	rm -f $(OBJS) $(TARGET) $(TARGET).exe data.txt
+
+bench: bench.c deque.c sort.c
+	$(CC) $(CFLAGS) -o bench bench.c deque.c sort.c
