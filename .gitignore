@@ -1,0 +1,8 @@
+*.o
+lab3
+lab3.exe
+bench
+bench.exe
+test_*.txt
+results.csv
+.vscode/
