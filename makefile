@@ -1,3 +1,4 @@
+CC = gcc
 CFLAGS = -Wall -std=c11
 
 TARGET = lab3

@@ -4,7 +4,16 @@
 #include <stdlib.h>
 #include <time.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 int main(void) {
+#ifdef _WIN32
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+#endif
+
     int sizes[] = {1000, 5000, 10000, 20000, 30000};
     int num_sizes = sizeof(sizes) / sizeof(sizes[0]);
 
