@@ -18,7 +18,7 @@ static void print_deque(Deque *dq) {
     printf("\n");
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
 #ifdef _WIN32
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
@@ -29,6 +29,23 @@ int main(void) {
     char choice[16];
     const char *filename = "data.txt";
     int repeat = 1;
+
+    if (argc >= 2) {
+        if (argc == 3 && strcmp(argv[1], "--file") == 0) {
+            if (load_file(argv[2], orig, sizeof(orig), sorted, sizeof(sorted)) == 0) {
+                printf("Чтение из файла %s:\n", argv[2]);
+                printf("До сортировки: %s", orig);
+                printf("После сортировки: %s", sorted);
+                return 0;
+            } else {
+                printf("Ошибка чтения файла %s.\n", argv[2]);
+                return 1;
+            }
+        } else {
+            printf("Использование: %s --file <имя_файла>\n", argv[0]);
+            return 1;
+        }
+    }
 
     do {
         printf("\nВведите целые числа через пробел: ");

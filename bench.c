@@ -14,7 +14,7 @@ int main(void) {
     SetConsoleCP(65001);
 #endif
 
-    int sizes[] = {1000, 5000, 10000, 20000, 30000};
+    int sizes[] = {1000, 5000, 10000, 20000, 30000, 50000, 75000};
     int num_sizes = sizeof(sizes) / sizeof(sizes[0]);
 
     srand((unsigned int)time(NULL));
